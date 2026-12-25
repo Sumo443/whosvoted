@@ -9,6 +9,9 @@ import { BILL_NOTES } from "@/content/bill-notes";
 import { GUIDES } from "@/content/guides";
 import { SHIMEI } from "@/lib/shimei";
 import status from "@/content/data-status.json";
+import KeyVisual from "@/components/illust/KeyVisual";
+import HowItWorks from "@/components/illust/HowItWorks";
+import { IconBill, IconMember, IconMap, IconShimei, IconCount } from "@/components/illust/Icons";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -43,28 +46,69 @@ export default function HomePage() {
         isBasedOn: "https://kokkai.ndl.go.jp/",
         temporalCoverage: "1947/..",
       }} />
-      {/* 冒頭 */}
-      <section className="border-b border-ink">
-        <div className="mx-auto max-w-page px-4 md:px-6 pt-10 pb-12 md:pt-16 md:pb-16 grid gap-10 md:grid-cols-[1.25fr_1fr] md:items-end">
-          <div>
-            <p className="kicker">衆議院本会議　記名投票の記録　1947–{years[years.length - 1]}</p>
-            <h1 className="mt-4 text-[25px] leading-[1.55] sm:text-[32px] lg:text-[40px] lg:leading-[1.45]">
-              <span className="whitespace-nowrap">衆議院の記名投票を、</span><br />
-              <span className="whitespace-nowrap">議員一人ひとりの賛否まで。</span>
+      {/* 冒頭：キービジュアル */}
+      <section className="border-b border-ink overflow-hidden">
+        <div className="mx-auto max-w-page px-4 md:px-6 pt-8 pb-10 md:pt-14 md:pb-14 grid gap-6 md:gap-10 md:grid-cols-[1fr_1.05fr] md:items-center">
+          <div className="order-2 md:order-1">
+            <p className="kicker">衆議院　記名投票の記録　1947–{years[years.length - 1]}</p>
+            <h1 className="mt-4 text-[30px] leading-[1.4] sm:text-[38px] lg:text-[48px] lg:leading-[1.3]">
+              <span className="whitespace-nowrap">その一票、</span><br />
+              <span className="whitespace-nowrap">誰が入れたか。</span>
             </h1>
-            <p className="mt-6 max-w-text text-[15px] md:text-[16px] leading-[1.9] text-ink-soft">
-              本会議の採決のほとんどは起立や「異議なし」で決まり、誰が賛成したかは残りません。名前つきで残るのは、議員が白票（賛成）か青票（反対）を投じる記名投票だけです。このサイトは、その記録を会議録から読み取り、採決ごと・議員ごとに見られるようにしています。
+            <p className="mt-5 max-w-[30rem] text-[15px] md:text-[16px] leading-[1.9] text-ink-soft">
+              国会の採決で、議員一人ひとりの賛否が名前つきで残るのは「記名投票」だけです。その記録を会議録から読み取り、法案ごと・議員ごとに調べられるようにしました。
             </p>
+            <div className="mt-6 max-w-[30rem]"><SearchBar /></div>
+            <p className="mt-3 text-[12px] text-ink-mute">議員の名前や、法案の名前で探せます。</p>
           </div>
-          <div>
-            <SearchBar />
-            <dl className="mt-6 grid grid-cols-3 border-t border-ink num">
-              <div className="pt-3 pr-2"><dt className="text-[11px] text-ink-mute">記名投票</dt><dd className="font-serif text-[26px] leading-tight">{bills.length}<span className="text-[13px] ml-0.5">件</span></dd></div>
-              <div className="pt-3 px-2 border-l border-rule"><dt className="text-[11px] text-ink-mute">今の衆議院議員</dt><dd className="font-serif text-[26px] leading-tight">{members.length}<span className="text-[13px] ml-0.5">人</span></dd></div>
-              <div className="pt-3 pl-2 border-l border-rule"><dt className="text-[11px] text-ink-mute">最新の記名投票</dt><dd className="text-[13px] leading-tight mt-2">{formatDate(bills[0].date)}</dd></div>
-            </dl>
+          <div className="order-1 md:order-2 -mx-4 md:mx-0">
+            <KeyVisual className="w-full h-auto" />
           </div>
         </div>
+        <div className="border-t border-rule">
+          <dl className="mx-auto max-w-page px-4 md:px-6 grid grid-cols-3 num">
+            <div className="py-3 pr-2"><dt className="text-[11px] text-ink-mute">記名投票の記録</dt><dd className="font-serif text-[22px] md:text-[26px] leading-tight">{bills.length}<span className="text-[13px] ml-0.5">件</span></dd></div>
+            <div className="py-3 px-3 border-l border-rule"><dt className="text-[11px] text-ink-mute">今の衆議院議員</dt><dd className="font-serif text-[22px] md:text-[26px] leading-tight">{members.length}<span className="text-[13px] ml-0.5">人</span></dd></div>
+            <div className="py-3 pl-3 border-l border-rule"><dt className="text-[11px] text-ink-mute">首相指名選挙</dt><dd className="font-serif text-[22px] md:text-[26px] leading-tight">{SHIMEI.length}<span className="text-[13px] ml-0.5">回分</span></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      {/* できること */}
+      <section className="mx-auto max-w-page px-4 md:px-6 mt-12">
+        <div className="section-head"><h2>このサイトでできること</h2></div>
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-rule border border-rule mt-4">
+          {[
+            { icon: <IconBill />, href: "/bills/", t: "採決ごとに見る", d: "法案に誰が賛成し、誰が反対したか。1947年からの記名投票を全部。" },
+            { icon: <IconMember />, href: "/members/", t: "議員ごとに見る", d: "気になる議員が、これまでどの採決でどちらに投じてきたか。" },
+            { icon: <IconMap />, href: "/mine/", t: "地元の議員を知る", d: "選挙区を選ぶと、票差・首相指名・賛否の数が1枚のカードに。" },
+            { icon: <IconShimei />, href: "/shimei/", t: "首相指名を見る", d: "首相を選ぶ投票で、どの議員が誰の名前を書いたか。2000年から。" },
+          ].map((c) => (
+            <li key={c.href} className="bg-paper">
+              <Link href={c.href} className="group block p-5 h-full hover:bg-sheet">
+                {c.icon}
+                <span className="block font-serif text-[17px] mt-3 group-hover:underline">{c.t}</span>
+                <span className="block text-[13px] text-ink-soft mt-1.5 leading-relaxed">{c.d}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* しくみの図解 */}
+      <section className="mx-auto max-w-page px-4 md:px-6 mt-14">
+        <div className="section-head">
+          <h2>記名投票は、こう行われる</h2>
+          <Link href="/guide/roll-call/" className="text-[13px] hover:underline">くわしく →</Link>
+        </div>
+        <div className="mt-4"><HowItWorks /></div>
+        <Link href="/counter/" className="mt-6 flex items-center gap-4 border-y border-ink py-4 group">
+          <IconCount />
+          <span className="text-[14px] leading-relaxed">
+            <span className="font-serif text-[17px] group-hover:underline">最後の記名投票から、もう何日？</span>
+            <span className="block text-ink-soft text-[13px]">今年3月を最後に、衆議院の本会議で記名投票は行われていません。</span>
+          </span>
+        </Link>
       </section>
 
       <div className="mx-auto max-w-page px-4 md:px-6">
