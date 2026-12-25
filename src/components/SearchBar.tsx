@@ -50,55 +50,40 @@ export default function SearchBar() {
   };
 
   return (
-    <div ref={ref} className="relative max-w-xl mx-auto">
-      <div className="flex items-center border border-gray-200 rounded-full overflow-hidden focus-within:border-[#1D9E75] focus-within:ring-1 focus-within:ring-[#1D9E75] transition-all">
+    <div ref={ref} className="relative w-full">
+      <label htmlFor="site-search" className="sr-only">議員名・法案名で探す</label>
+      <div className="flex items-stretch border border-ink bg-sheet focus-within:border-nay">
         <input
-          type="text"
+          id="site-search"
+          type="search"
           value={query}
           onChange={(e) => handleChange(e.target.value)}
-          placeholder="議員名・法案名で検索..."
-          className="flex-1 px-5 py-2.5 text-sm outline-none bg-transparent"
+          placeholder="議員名か法案名を入れてください（例：郵政、石破）"
+          className="flex-1 min-w-0 px-4 py-3 text-[15px] outline-none bg-transparent placeholder:text-ink-mute"
+          autoComplete="off"
         />
-        <button className="bg-[#1D9E75] text-white px-4 py-2.5 hover:bg-[#188a63] transition-colors">
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-            />
-          </svg>
-        </button>
+        <span className="hidden sm:flex items-center px-4 text-[12px] text-ink-mute border-l border-rule">検索</span>
       </div>
 
-      {show && results.length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-100 rounded-xl shadow-lg z-50 overflow-hidden">
-          {results.map((item) => (
-            <button
-              key={item.url}
-              onClick={() => handleSelect(item)}
-              className="w-full text-left px-4 py-2.5 hover:bg-gray-50 flex items-center gap-3"
-            >
-              <span
-                className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
-                  item.type === "member"
-                    ? "bg-blue-50 text-blue-500"
-                    : "bg-primary-50 text-[#1D9E75]"
-                }`}
+      {show && (
+        <div className="absolute top-full left-0 right-0 -mt-px bg-sheet border border-ink z-50 max-h-[60vh] overflow-y-auto">
+          {results.length === 0 ? (
+            <p className="px-4 py-3 text-[13px] text-ink-mute">見つかりませんでした。漢字の一部だけでも探せます。</p>
+          ) : (
+            results.map((item) => (
+              <button
+                key={item.url}
+                onClick={() => handleSelect(item)}
+                className="w-full text-left px-4 py-2.5 border-b border-rule last:border-0 hover:bg-paper grid grid-cols-[2.5rem_1fr] gap-2 items-baseline"
               >
-                {item.type === "member" ? "議員" : "法案"}
-              </span>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm text-gray-800 truncate">{item.label}</p>
-                <p className="text-xs text-gray-400 truncate">{item.sub}</p>
-              </div>
-            </button>
-          ))}
+                <span className="text-[11px] text-ink-mute">{item.type === "member" ? "議員" : "採決"}</span>
+                <span className="min-w-0">
+                  <span className="block text-[14px] truncate">{item.label}</span>
+                  <span className="block text-[12px] text-ink-mute truncate">{item.sub}</span>
+                </span>
+              </button>
+            ))
+          )}
         </div>
       )}
     </div>

@@ -254,12 +254,7 @@ const publicDir = path.join(__dirname, "..", "public");
 fs.writeFileSync(path.join(publicDir, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: https://whosvoted.com/sitemap.xml\n`, "utf-8");
 
 const base = "https://whosvoted.com";
-const sitemapUrls = [`${base}/`, `${base}/members`, `${base}/bills`, `${base}/maker`, `${base}/disclaimer`];
-for (const m of members) sitemapUrls.push(`${base}/member/${m.id}`);
-for (const b of bills) sitemapUrls.push(`${base}/bill/${b.id}`);
-const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>`;
-fs.writeFileSync(path.join(publicDir, "sitemap.xml"), xml, "utf-8");
-console.log(`  → ${sitemapUrls.length} URLs`);
+// sitemap.xml は src/app/sitemap.ts がビルド時に作る
 
 // ======== 9. バレルファイル ========
 fs.writeFileSync(path.join(OUT_DIR, "index.ts"), 'export type { BillSummary, Member, SearchItem, Faction, MakerQuestion } from "@/lib/data-loader";\n', "utf-8");
@@ -267,4 +262,4 @@ fs.writeFileSync(path.join(OUT_DIR, "index.ts"), 'export type { BillSummary, Mem
 db.close();
 console.log("[generate] ✅ 全データ生成完了");
 console.log(`  members.json (${members.length}), bills.json (${bills.length}), search-index.json (${searchIndex.length})`);
-console.log(`  bills-detail.json (${bcnt}), members-detail.json (${mcnt}), robots.txt, sitemap.xml`);
+console.log(`  bills-detail.json (${bcnt}), members-detail.json (${mcnt}), robots.txt`);

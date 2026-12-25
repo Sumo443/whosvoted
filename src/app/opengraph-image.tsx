@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
-export const alt = "WHO VOTED - 国会議員の投票記録データベース";
+export const alt = "WHO VOTED 衆議院の記名投票の記録";
 
 export default function OGImage() {
   return new ImageResponse(
@@ -11,7 +11,7 @@ export default function OGImage() {
         style={{
           width: 1200,
           height: 630,
-          background: "#111",
+          background: "#F7F5F0",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -24,7 +24,7 @@ export default function OGImage() {
           style={{
             width: 80,
             height: 4,
-            background: "#1D9E75",
+            background: "#1F4E8C",
             marginBottom: 40,
           }}
         />
@@ -32,21 +32,21 @@ export default function OGImage() {
         <div
           style={{
             fontSize: 96,
-            fontWeight: 900,
-            color: "#fff",
+            fontWeight: 400,
+            color: "#1A1A1A",
             letterSpacing: "0.05em",
             display: "flex",
             gap: 12,
           }}
         >
           <span>WHO</span>
-          <span style={{ color: "#1D9E75" }}>VOTED</span>
+          <span style={{ color: "#1F4E8C" }}>VOTED</span>
         </div>
         {/* サブテキスト */}
         <div
           style={{
             fontSize: 28,
-            color: "rgba(255,255,255,0.7)",
+            color: "#4A4A47",
             marginTop: 24,
             letterSpacing: "0.1em",
           }}
@@ -58,7 +58,7 @@ export default function OGImage() {
           style={{
             width: 80,
             height: 4,
-            background: "#1D9E75",
+            background: "#1F4E8C",
             marginTop: 40,
           }}
         />

@@ -1,105 +1,43 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import PageShell from "@/components/PageShell";
 
 export const metadata: Metadata = {
-  title: "このサイトについて / 免責事項 | WHO VOTED",
-  description:
-    "WHO VOTEDのデータソース、免責事項、連絡先について。",
+  title: "免責事項",
+  description: "WHO VOTEDに載せている記録の正確さと、利用にあたっての注意について。",
+  alternates: { canonical: "/disclaimer/" },
 };
 
 export default function DisclaimerPage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-2xl font-bold text-gray-900 mb-8">
-        このサイトについて
-      </h1>
+    <PageShell kicker="このサイトについて" title="免責事項" updated="2026年12月25日">
+      <h2>記録の正確さについて</h2>
+      <p>
+        当サイトの記録は、国立国会図書館「国会会議録検索システム」と衆議院のウェブサイトで公開されている情報をもとに作っています。正確に作るよう努めていますが、機械で読み取る過程で誤りが入ることがあり、記録が完全で正確であることは保証できません。わかっている不具合は<Link href="/guide/data-sources/">データの集め方と限界</Link>に載せています。
+      </p>
+      <p>
+        各採決のページには、会議録の原文へのリンクを付けています。報道や研究などで使うときは、必ず原文で確かめてください。
+      </p>
 
-      <section className="mb-8">
-        <h2 className="text-lg font-bold text-gray-800 mb-3">
-          WHO VOTED とは
-        </h2>
-        <p className="text-sm text-gray-600 leading-relaxed">
-          WHO
-          VOTEDは、国会議員の各法案に対する採決投票記録をわかりやすく可視化するサービスです。
-          議員ごとの投票傾向を確認したり、「推し議員メーカー」機能であなたの考えに近い議員を見つけることができます。
-        </p>
-      </section>
+      <h2>解説について</h2>
+      <p>
+        採決の解説は、当時の報道や公開資料をもとに運営者が書いたものです。できるだけ事実だけを書くようにしていますが、見方が分かれる点の評価を示すものではありません。
+      </p>
 
-      <section className="mb-8">
-        <h2 className="text-lg font-bold text-gray-800 mb-3">
-          データソース
-        </h2>
-        <p className="text-sm text-gray-600 leading-relaxed mb-2">
-          本サービスで使用しているデータは、以下の公式情報源を基にしています。
-        </p>
-        <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
-          <li>
-            <a
-              href="https://kokkai.ndl.go.jp/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 hover:underline"
-            >
-              国会会議録検索システム（国立国会図書館）
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/kaiha_m.htm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 hover:underline"
-            >
-              衆議院 会派別議員一覧
-            </a>
-          </li>
-        </ul>
-      </section>
+      <h2>損害について</h2>
+      <p>
+        当サイトの情報を使ったことで生じた損害について、運営者は責任を負いかねます。
+      </p>
 
-      {/* 免責事項（必須） */}
-      <section className="mb-8">
-        <h2 className="text-lg font-bold text-gray-800 mb-3">
-          免責事項
-        </h2>
-        <div className="text-sm text-gray-600 leading-relaxed space-y-3">
-          <p>
-            本サービスに掲載されている情報は、国立国会図書館が提供する「国会会議録検索システム」および衆議院公式サイトの情報を基に作成しています。
-          </p>
-          <p>
-            データの正確性については最善を尽くしていますが、情報が完全であること、正確であること、最新であることを保証するものではありません。
-          </p>
-          <p>
-            各投票記録には、一次情報である国会会議録へのリンクを併せて掲載しています。
-            詳細を確認される際は、必ず一次情報をご確認ください。
-          </p>
-          <p>
-            本サービスの情報を利用したことにより生じたいかなる損害についても、運営者は責任を負いかねます。
-          </p>
-          <p>
-            議員個人の投票行動の掲載は、公開された公式情報に基づくものであり、
-            特定の議員に対する誹謗中傷や名誉毀損を目的とするものではありません。
-          </p>
-        </div>
-      </section>
+      <h2>議員の記録の掲載について</h2>
+      <p>
+        議員の投票は公の記録であり、当サイトはそれを見やすく並べ直したものです。特定の議員を誹謗中傷したり、名誉を傷つけたりする目的はありません。
+      </p>
 
-      <section className="mb-8">
-        <h2 className="text-lg font-bold text-gray-800 mb-3">
-          誤りの報告・お問い合わせ
-        </h2>
-        <p className="text-sm text-gray-600 leading-relaxed">
-          データの誤りを発見された場合や、ご質問がある場合は、
-          X（Twitter）アカウント
-          <a
-            href="https://x.com/WhoVotedJP"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-500 hover:underline"
-          >
-            @WhoVotedJP
-          </a>
-          までDMにてお知らせください。
-          対応にお時間をいただく場合がありますが、確認の上対応いたします。
-        </p>
-      </section>
-    </div>
+      <h2>リンクについて</h2>
+      <p>
+        当サイトへのリンクは自由です。ご連絡はいりません。記録の数字を引用するときは、出典として当サイトか国会会議録検索システムを示してください。
+      </p>
+    </PageShell>
   );
 }

@@ -1,101 +1,62 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useRef } from "react";
+import Wordmark from "./Wordmark";
+
+const ITEMS = [
+  { href: "/bills/", label: "採決" },
+  { href: "/members/", label: "議員" },
+  { href: "/guide/", label: "読み方" },
+  { href: "/maker/", label: "推し議員メーカー" },
+];
 
 export default function Nav() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const menu = useRef<HTMLDetailsElement>(null);
+  const close = () => menu.current?.removeAttribute("open");
+  const path = usePathname() || "/";
+  const on = (href: string) => path.startsWith(href.replace(/\/$/, "")) && href !== "/";
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b border-gray-100">
-      <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-        <Link
-          href="/"
-          className="flex items-center gap-0.5 text-xl font-bold tracking-tight"
-        >
-          <span className="text-gray-900">WHO</span>
-          <span className="text-[#1D9E75]">VOTED</span>
-        </Link>
-
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
-          <Link
-            href="/members"
-            className="hover:text-[#1D9E75] transition-colors"
-          >
-            議員
+    <header className="relative bg-paper border-b border-ink">
+      <div className="mx-auto max-w-page px-4 md:px-6">
+        <div className="flex h-14 items-center justify-between">
+          <Link href="/" aria-label="WHO VOTED トップ" className="flex items-baseline gap-3">
+            <Wordmark />
+            <span className="hidden sm:inline text-[11px] text-ink-mute tracking-wider">衆議院 記名投票の記録</span>
           </Link>
-          <Link
-            href="/bills"
-            className="hover:text-[#1D9E75] transition-colors"
-          >
-            法案
-          </Link>
-          <Link
-            href="/maker"
-            className="bg-[#1D9E75] text-white px-4 py-1.5 rounded-full hover:bg-[#188a63] transition-colors text-sm font-medium"
-          >
-            推し議員メーカー
-          </Link>
+          <nav className="hidden md:flex items-center gap-7 text-[14px]">
+            {ITEMS.map((it) => (
+              <Link
+                key={it.href}
+                href={it.href}
+                className={`py-4 border-b-2 -mb-px ${on(it.href) ? "border-ink text-ink" : "border-transparent text-ink-soft hover:text-ink"}`}
+              >
+                {it.label}
+              </Link>
+            ))}
+          </nav>
+          <details ref={menu} className="md:hidden group">
+            <summary className="list-none cursor-pointer -mr-2 px-2 py-2 text-[13px] text-ink [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">メニュー</span>
+              <span className="hidden group-open:inline">閉じる</span>
+            </summary>
+            <nav className="absolute left-0 right-0 top-14 z-40 border-y border-ink bg-paper">
+              <ul className="px-4">
+                {ITEMS.map((it) => (
+                  <li key={it.href} className="border-b border-rule last:border-0">
+                    <Link href={it.href} onClick={close} className="flex justify-between py-3.5 text-[15px]">
+                      {it.label}
+                      <span aria-hidden className="text-ink-mute">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
         </div>
-
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden p-2 text-gray-600"
-          aria-label="メニューを開く"
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            {menuOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            )}
-          </svg>
-        </button>
       </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-3">
-          <Link
-            href="/members"
-            className="block text-sm text-gray-600 hover:text-[#1D9E75]"
-            onClick={() => setMenuOpen(false)}
-          >
-            議員一覧
-          </Link>
-          <Link
-            href="/bills"
-            className="block text-sm text-gray-600 hover:text-[#1D9E75]"
-            onClick={() => setMenuOpen(false)}
-          >
-            採決一覧
-          </Link>
-          <Link
-            href="/maker"
-            className="block text-sm text-[#1D9E75] font-medium"
-            onClick={() => setMenuOpen(false)}
-          >
-            推し議員メーカー
-          </Link>
-        </div>
-      )}
-    </nav>
+    </header>
   );
 }

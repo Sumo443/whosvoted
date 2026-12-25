@@ -56,6 +56,24 @@ def write_last_fetched(path: str, date_str: str):
     print(f"  [STATE] 最終取得日を更新: {date_str}", file=sys.stderr)
 
 
+SITE_STATUS = os.path.join(SCRIPT_DIR, "..", "..", "src", "content", "data-status.json")
+
+
+def write_site_status(date_str: str):
+    """サイトのフッターに出す「会議録を確認した日」を書き込む（記名投票がなかった日も更新する）"""
+    data = {
+        "checked_through": date_str,
+        "checked_note": "国会会議録検索システムで、この日までの衆議院本会議の会議録を確認しました。",
+    }
+    try:
+        with open(SITE_STATUS, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print(f"  [STATE] サイトの確認日を更新: {date_str}", file=sys.stderr)
+    except OSError as e:
+        print(f"  [WARN] サイトの確認日を書けませんでした: {e}", file=sys.stderr)
+
+
 def find_max_date(parsed_results):
     """パース結果から最大の日付を取得"""
     max_date = "2000-01-01"
@@ -163,6 +181,7 @@ def run_update(
         # 最終取得日を今日に更新（処理済みとしてマーク）
         today = datetime.now().strftime("%Y-%m-%d")
         write_last_fetched(last_fetched_path, today)
+        write_site_status(today)
         return 0
 
     # --- 保存 ---
@@ -191,6 +210,7 @@ def run_update(
     # --- 最終取得日の更新 ---
     today = datetime.now().strftime("%Y-%m-%d")
     write_last_fetched(last_fetched_path, today)
+    write_site_status(today)
 
     print(
         f"\n[DONE] {success_count}件の会議録から投票データを更新しました",

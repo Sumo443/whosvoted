@@ -1,10 +1,20 @@
 import { readFileSync } from "fs";
 import path from "path";
+import { CURRENT_TERM_FIRST_SESSION } from "./site";
+import { billKind, outcome, formatDate, eraYear } from "./format";
+import type { BillKind } from "./format";
+export { billKind, outcome, formatDate, eraYear };
+export type { BillKind };
 
 const DATA_DIR = path.join(process.cwd(), "src", "data");
 
+// 大きな JSON を何度も読み直さないように、ビルド中は一度だけ読む
+const cache = new Map<string, unknown>();
 function readJson<T>(file: string): T {
-  return JSON.parse(readFileSync(path.join(DATA_DIR, file), "utf-8")) as T;
+  if (!cache.has(file)) {
+    cache.set(file, JSON.parse(readFileSync(path.join(DATA_DIR, file), "utf-8")));
+  }
+  return cache.get(file) as T;
 }
 
 // ======== Types ========
@@ -76,16 +86,61 @@ export function getMemberDetailById(id: string): MemberDetail | null {
   return all[id] || null;
 }
 
-/** @deprecated Use getMemberDetailById instead */
-export function getMemberDetailByName(name: string): MemberDetail | null {
-  const members = getMembers();
-  const m = members.find(m => m.member_name === name);
-  if (!m || !m.id) return null;
-  return getMemberDetailById(m.id);
-}
-
 export function getMemberIdByName(name: string): string | null {
-  const members = getMembers();
-  const m = members.find(m => m.member_name === name);
+  const m = getMembers().find((m) => m.member_name === name);
   return m?.id || null;
 }
+
+// ======== 読み解き用の計算 ========
+
+export function isCurrentTerm(session: number): boolean {
+  return session >= CURRENT_TERM_FIRST_SESSION;
+}
+
+export const KIND_GUIDE: Partial<Record<BillKind, { text: string; href: string }>> = {
+  内閣不信任決議案: { text: "内閣不信任決議案とは", href: "/guide/no-confidence/" },
+  委員長解任決議案: { text: "委員長の解任決議案とは", href: "/guide/dismissal-motions/" },
+  大臣不信任決議案: { text: "大臣の不信任決議案とは", href: "/guide/dismissal-motions/" },
+  予算: { text: "記名投票はどんなときに行われるか", href: "/guide/roll-call/" },
+};
+
+export type FactionRow = { faction: string; yea: number; nay: number };
+
+/** 今の任期の採決だけ、会派ごとの賛否を集計する */
+export function factionBreakdown(bill: BillDetail): FactionRow[] | null {
+  if (!isCurrentTerm(bill.session_number)) return null;
+  const map = new Map<string, FactionRow>();
+  const add = (groups: Record<string, BillMemberEntry[]>, key: "yea" | "nay") => {
+    for (const [f, list] of Object.entries(groups)) {
+      const r = map.get(f) || { faction: f, yea: 0, nay: 0 };
+      r[key] += list.length;
+      map.set(f, r);
+    }
+  };
+  add(bill.yea_groups, "yea");
+  add(bill.nay_groups, "nay");
+  return Array.from(map.values()).sort((a, b) => b.yea + b.nay - (a.yea + a.nay));
+}
+
+/** 今の任期の採決で、その議員が会派の多数と違う票を入れたか */
+export function dissentMap(): Map<string, Set<string>> {
+  const key = "__dissent";
+  if (cache.has(key)) return cache.get(key) as Map<string, Set<string>>;
+  const out = new Map<string, Set<string>>(); // bill_id -> 会派の多数と違う票を入れた議員名
+  const all = readJson<Record<string, BillDetail>>("bills-detail.json");
+  for (const [id, b] of Object.entries(all)) {
+    if (!isCurrentTerm(b.session_number)) continue;
+    const rows = factionBreakdown(b) || [];
+    const set = new Set<string>();
+    for (const r of rows) {
+      if (r.faction === "無所属" || r.faction === "不明") continue;
+      if (r.yea === r.nay) continue;
+      const minority = r.yea > r.nay ? b.nay_groups[r.faction] : b.yea_groups[r.faction];
+      for (const m of minority || []) set.add(m.member_name);
+    }
+    out.set(id, set);
+  }
+  cache.set(key, out);
+  return out;
+}
+
