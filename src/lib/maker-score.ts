@@ -1,4 +1,4 @@
-// 推し議員メーカーの計算。説明ページ（/guide/maker-method/）と同じ式。
+// 推し議員診断の計算。説明ページ（/guide/maker-method/）と同じ式。
 export type AnswerValue = 2 | 1 | 0 | -1 | -2;
 
 export const SHRINK_K = 2;      // 共通の設問が少ない議員の一致率を、50%側に少し寄せるための値

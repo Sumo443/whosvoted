@@ -2,3 +2,6 @@
 https://whosvoted.pages.dev/* https://whosvoted.com/:splat 301
 
 # Cloudflare Pages _redirects
+
+/maker/ /oshi-giin/ 301
+/maker /oshi-giin/ 301

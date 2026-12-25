@@ -35,7 +35,7 @@ function draw(c: CanvasRenderingContext2D, p: Props, showNames: boolean, showAns
   c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(28, 28, W - 56, H - 56);
   // 見出し
   c.fillStyle = MUTE; c.textBaseline = "alphabetic"; c.textAlign = "left";
-  fit(c, "推し議員メーカー　|　衆議院の実際の記名投票で比べました", 72, 96, 900, 22, 500, SANS);
+  fit(c, "推し議員診断　|　衆議院の実際の記名投票で比べました", 72, 96, 900, 22, 500, SANS);
   c.fillStyle = INK;
   fit(c, showNames ? "私に近い衆議院議員" : "私と議員の一致率", 72, 172, 880, 56, 600, SERIF);
 
@@ -79,7 +79,7 @@ function draw(c: CanvasRenderingContext2D, p: Props, showNames: boolean, showAns
   fit(c, `${p.total}つの採決、`, rx, 470, RW, 32, 600, SERIF);
   fit(c, "あなたなら、どう投票する？", rx, 514, RW, 32, 600, SERIF);
   c.fillStyle = INK; c.fillRect(rx, 552, RW, 56);
-  c.fillStyle = "#FFFFFF"; fit(c, "whosvoted.com/maker", rx + 22, 589, RW - 44, 24, 600, SANS);
+  c.fillStyle = "#FFFFFF"; fit(c, "whosvoted.com/oshi-giin", rx + 22, 589, RW - 44, 24, 600, SANS);
   // 印
   c.save(); c.translate(1080, 120); c.rotate(-0.12);
   c.strokeStyle = SEAL; c.lineWidth = 3; c.strokeRect(-36, -36, 72, 72);
@@ -100,9 +100,9 @@ export default function ShareCard(p: Props) {
 
   const top = p.rows[0];
   const text = showNames
-    ? `推し議員メーカーをやってみた。実際の採決で私にいちばん近い衆議院議員は${top.name}議員（一致率${top.raw}%）。あなたは誰に近い？`
-    : `推し議員メーカーをやってみた。実際の採決で、いちばん近い衆議院議員との一致率は${top.raw}%。あなたは誰に近い？`;
-  const url = "https://whosvoted.com/maker/";
+    ? `推し議員診断をやってみた。実際の採決で私にいちばん近い衆議院議員は${top.name}議員（一致率${top.raw}%）。あなたは誰に近い？`
+    : `推し議員診断をやってみた。実際の採決で、いちばん近い衆議院議員との一致率は${top.raw}%。あなたは誰に近い？`;
+  const url = "https://whosvoted.com/oshi-giin/";
   const intent = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
 
   const blob = () => new Promise<Blob | null>((res) => ref.current?.toBlob(res, "image/png"));

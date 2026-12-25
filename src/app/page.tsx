@@ -75,12 +75,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 推し議員メーカー：いちばん目立つ入口 */}
+      {/* 推し議員診断：いちばん目立つ入口 */}
       <section className="mx-auto max-w-page px-4 md:px-6 mt-10">
-        <Link href="/maker/" className="group block border-2 border-ink bg-sheet shadow-[6px_6px_0_#1A1A1A] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0_#1A1A1A] transition-transform">
+        <Link href="/oshi-giin/" className="group block border-2 border-ink bg-sheet shadow-[6px_6px_0_#1A1A1A] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0_#1A1A1A] transition-transform">
           <div className="grid md:grid-cols-[1fr_auto] gap-6 items-center p-6 md:p-8">
             <div>
-              <p className="kicker">推し議員メーカー　約3分</p>
+              <p className="kicker">推し議員診断　約3分</p>
               <p className="mt-2 font-serif text-[24px] md:text-[32px] leading-snug">あなたが議員だったら、どう投票した？</p>
               <p className="mt-2 text-[14px] text-ink-soft leading-relaxed max-w-text">
                 実際に記名投票が行われた8つの採決に答えると、今の衆議院議員の中から、あなたと同じ票を入れた人を一致率の順に並べます。結果は画像にして共有できます。

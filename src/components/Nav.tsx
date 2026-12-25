@@ -10,7 +10,7 @@ const ITEMS = [
   { href: "/members/", label: "議員" },
   { href: "/shimei/", label: "首相指名" },
   { href: "/guide/", label: "読み方" },
-  { href: "/maker/", label: "推し議員メーカー" },
+  { href: "/oshi-giin/", label: "推し議員診断" },
 ];
 
 export default function Nav() {

@@ -67,7 +67,7 @@ export default function MakerApp() {
     return (
       <div className="mx-auto max-w-page px-4 md:px-6 pt-10 pb-6">
         <header className="border-b border-ink pb-6">
-          <p className="kicker">推し議員メーカー</p>
+          <p className="kicker">推し議員診断</p>
           <h1 className="mt-2 text-[28px] md:text-[38px] leading-snug">あなたが議員だったら、<br className="sm:hidden" />どう投票したか。</h1>
         </header>
         <div className="grid gap-10 md:grid-cols-[1fr_20rem] mt-8">
@@ -137,7 +137,7 @@ export default function MakerApp() {
   return (
     <div className="mx-auto max-w-page px-4 md:px-6 pt-10 pb-6">
       <header className="border-b border-ink pb-6">
-        <p className="kicker">推し議員メーカー　結果</p>
+        <p className="kicker">推し議員診断　結果</p>
         <h1 className="mt-2 text-[26px] md:text-[34px]">あなたの答えに近い議員</h1>
         <p className="mt-3 text-[14px] text-ink-soft num">答えた問い {answeredCount} / {questions.length}</p>
       </header>
