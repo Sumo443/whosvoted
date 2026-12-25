@@ -8,6 +8,7 @@ import type { BillKind, VoteRecord } from "@/lib/data-loader";
 import JsonLd, { breadcrumb } from "@/components/JsonLd";
 import { shimeiByMember } from "@/lib/shimei";
 import { departedNote, kaihaOf } from "@/lib/kaiha";
+import { districtOfMember, margin, fmt } from "@/lib/senkyo";
 
 // 記録が少ない議員のページは、検索結果には出さない（ページ自体は見られる）
 const MIN_INDEX_VOTES = 3;
@@ -175,6 +176,20 @@ export default function MemberPage({ params }: Props) {
             </div>
             <VoteTally yea={member.yea_votes} nay={member.nay_votes} />
           </section>
+          {member.id && districtOfMember(member.id) && (() => {
+            const { d, c } = districtOfMember(member.id!)!;
+            const rival = c.win ? d.cands[1] : d.cands[0];
+            return (
+              <section>
+                <p className="kicker mb-1">2026年の総選挙（小選挙区）</p>
+                <p className="text-[14px] leading-relaxed">
+                  {d.key.replace(/(\d+)$/, " $1区")}で{fmt(c.votes)}票。
+                  {c.win ? `次点の${rival?.name}（${rival?.party}）に${fmt(margin(d).diff)}票差で当選。` : `当選した${rival.name}（${rival.party}）に${fmt(rival.votes - c.votes)}票及ばず${c.sekihai ? `、惜敗率${c.sekihai}%` : ""}。`}
+                </p>
+                <Link href="/senkyo/" className="link text-[12px]">全選挙区の得票と票差</Link>
+              </section>
+            );
+          })()}
           {shimeiByMember(name).length > 0 && (
             <section>
               <p className="kicker mb-1">首相指名選挙で書いた名前</p>

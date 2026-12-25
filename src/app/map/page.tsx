@@ -100,6 +100,8 @@ export default function MapPage() {
         <figcaption className="mt-2 text-[12px] text-ink-mute">四角に触れると選挙区と議員の名前が出ます。押すと議員のページに移ります。</figcaption>
       </figure>
 
+      <p className="mt-6 text-[14px]"><Link href="/senkyo/" className="link">2026年の総選挙での得票と票差を見る</Link></p>
+
       <section className="mt-12">
         <h2 className="text-[20px] font-serif border-b border-ink pb-2">都道府県ごとの一覧</h2>
         <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8">
