@@ -2,8 +2,8 @@
 export const SITE = {
   name: "WHO VOTED",
   url: "https://whosvoted.com",
-  // 運営者のハンドルネーム（公開前に確定させる）
-  operatorName: "【ハンドルネーム】",
+  // 運営者名（輝さんの全サイト統一ルール：「サイト名＋編集部」）
+  operatorName: "WHO VOTED 編集部",
   operatorX: "https://x.com/WhoVotedJP",
   operatorXLabel: "@WhoVotedJP",
   // お問い合わせ用 Google フォームの URL（公開前に作って貼る）

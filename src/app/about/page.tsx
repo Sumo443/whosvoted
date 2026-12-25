@@ -16,7 +16,7 @@ export default function AboutPage() {
       <table>
         <tbody>
           <tr><th className="w-28">サイト名</th><td>WHO VOTED（フー・ボーテッド）</td></tr>
-          <tr><th>運営者</th><td>{SITE.operatorName}（個人）</td></tr>
+          <tr><th>運営者</th><td>{SITE.operatorName}（個人が運営しています）</td></tr>
           <tr><th>開設</th><td>{SITE.startedAt}</td></tr>
           <tr><th>連絡先</th><td><Link href="/contact/">お問い合わせ</Link>、または X の <a href={SITE.operatorX} target="_blank" rel="noopener noreferrer">{SITE.operatorXLabel}</a></td></tr>
         </tbody>
