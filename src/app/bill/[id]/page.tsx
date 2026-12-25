@@ -150,7 +150,7 @@ export default function BillDetailPage({ params }: Props) {
             </div>
             {note?.sources && note.sources.length > 0 && (
               <div className="mt-4 text-[12px] text-ink-mute leading-relaxed">
-                <p>出典：会議録（右の「原文で確かめる」）のほか</p>
+                <p>出典：この日の会議録（「原文で確かめる」にリンク）のほか</p>
                 <ul className="list-disc pl-5">
                   {note.sources.map((s) => (
                     <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="link">{s.label}</a></li>
