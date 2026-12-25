@@ -10,6 +10,15 @@ const PAPER = "#F7F5F0", INK = "#1A1A1A", SOFT = "#5A564E", MUTE = "#8A857B", RU
 const SERIF = '"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif';
 const SANS = '"Hiragino Sans","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif';
 
+// 決めた幅に収まるまで文字を小さくして書く（Windows・Macなどで字の幅が違っても枠からはみ出さない）
+function fit(c: CanvasRenderingContext2D, text: string, x: number, y: number, maxW: number, size: number, weight: number, family: string, min = 12) {
+  let s = size;
+  do { c.font = `${weight} ${s}px ${family}`; if (c.measureText(text).width <= maxW) break; s -= 1; } while (s > min);
+  const w = c.measureText(text).width;
+  if (w > maxW) { c.save(); c.translate(x, y); c.scale(maxW / w, 1); c.fillText(text, 0, 0); c.restore(); }
+  else c.fillText(text, x, y);
+}
+
 function tablet(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, kind: "yea" | "nay" | "none", soft = false) {
   c.save();
   c.globalAlpha = soft ? 0.55 : 1;
@@ -25,10 +34,10 @@ function draw(c: CanvasRenderingContext2D, p: Props, showNames: boolean, showAns
   c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
   c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(28, 28, W - 56, H - 56);
   // 見出し
-  c.fillStyle = MUTE; c.font = `500 22px ${SANS}`; c.textBaseline = "alphabetic";
-  c.fillText("推し議員メーカー　|　衆議院の実際の記名投票で比べました", 72, 96);
-  c.fillStyle = INK; c.font = `600 56px ${SERIF}`;
-  c.fillText(showNames ? "私に近い衆議院議員" : "私と議員の一致率", 72, 172);
+  c.fillStyle = MUTE; c.textBaseline = "alphabetic"; c.textAlign = "left";
+  fit(c, "推し議員メーカー　|　衆議院の実際の記名投票で比べました", 72, 96, 900, 22, 500, SANS);
+  c.fillStyle = INK;
+  fit(c, showNames ? "私に近い衆議院議員" : "私と議員の一致率", 72, 172, 880, 56, 600, SERIF);
 
   // 上位3人
   const top = p.rows.slice(0, 3);
@@ -38,14 +47,14 @@ function draw(c: CanvasRenderingContext2D, p: Props, showNames: boolean, showAns
     c.fillStyle = MUTE; c.font = `500 30px ${SERIF}`; c.fillText(String(i + 1), 72, y + 4);
     c.fillStyle = INK;
     if (showNames) {
-      c.font = `600 ${i === 0 ? 50 : 40}px ${SERIF}`; c.fillText(r.name, 124, y + 6);
-      c.fillStyle = MUTE; c.font = `400 20px ${SANS}`; c.fillText(r.faction ?? "", 124, y + 36);
+      fit(c, r.name, 124, y + 6, 390, i === 0 ? 50 : 40, 600, SERIF);
+      c.fillStyle = MUTE; fit(c, r.faction ?? "", 124, y + 36, 390, 20, 400, SANS);
     } else {
       c.fillStyle = INK; c.fillRect(124, y - 30, i === 0 ? 220 : 180, i === 0 ? 40 : 32);
       c.fillStyle = MUTE; c.font = `400 20px ${SANS}`; c.fillText("（議員名は伏せています）", 124, y + 36);
     }
-    c.fillStyle = INK; c.font = `600 ${i === 0 ? 64 : 48}px ${SERIF}`; c.textAlign = "right";
-    c.fillText(`${r.raw}%`, 700, y + 8);
+    c.textAlign = "right";
+    c.fillStyle = INK; c.font = `600 ${i === 0 ? 64 : 48}px ${SERIF}`; c.fillText(`${r.raw}%`, 700, y + 8);
     c.fillStyle = MUTE; c.font = `400 18px ${SANS}`; c.fillText(`${r.n}問で比較`, 700, y + 36);
     c.textAlign = "left";
     y += i === 0 ? 130 : 110;
@@ -53,8 +62,9 @@ function draw(c: CanvasRenderingContext2D, p: Props, showNames: boolean, showAns
 
   // 右：自分の答え（札の並び）
   const rx = 780;
-  c.fillStyle = MUTE; c.font = `500 20px ${SANS}`;
-  c.fillText(showAnswers ? "私の答え（白＝賛成・青＝反対）" : "答えた問い", rx, 220);
+  const RW = 1172 - 32 - rx; // 右の枠線まで（余白32）
+  c.fillStyle = MUTE;
+  fit(c, showAnswers ? "私の答え（白＝賛成・青＝反対）" : "答えた問い", rx, 220, RW, 20, 500, SANS);
   p.answers.forEach((a, k) => {
     const x = rx + k * 46, ty = 250;
     if (showAnswers) {
@@ -65,11 +75,11 @@ function draw(c: CanvasRenderingContext2D, p: Props, showNames: boolean, showAns
     c.fillText(`'${a.year.slice(2)}`, x + 15, ty + 146); c.textAlign = "left";
   });
   // 誘い文句
-  c.fillStyle = INK; c.font = `600 34px ${SERIF}`;
-  c.fillText(`${p.total}つの採決、`, rx, 470);
-  c.fillText("あなたならどう投票する？", rx, 516);
-  c.fillStyle = INK; c.fillRect(rx, 552, 340, 56);
-  c.fillStyle = "#FFFFFF"; c.font = `600 24px ${SANS}`; c.fillText("whosvoted.com/maker", rx + 24, 589);
+  c.fillStyle = INK;
+  fit(c, `${p.total}つの採決、`, rx, 470, RW, 32, 600, SERIF);
+  fit(c, "あなたなら、どう投票する？", rx, 514, RW, 32, 600, SERIF);
+  c.fillStyle = INK; c.fillRect(rx, 552, RW, 56);
+  c.fillStyle = "#FFFFFF"; fit(c, "whosvoted.com/maker", rx + 22, 589, RW - 44, 24, 600, SANS);
   // 印
   c.save(); c.translate(1080, 120); c.rotate(-0.12);
   c.strokeStyle = SEAL; c.lineWidth = 3; c.strokeRect(-36, -36, 72, 72);
