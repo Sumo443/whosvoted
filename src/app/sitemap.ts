@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 const BASE = "https://whosvoted.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const fixed = ["/", "/bills/", "/members/", "/guide/", "/maker/", "/about/", "/privacy/", "/contact/", "/disclaimer/", "/shimei/", "/kaiha/", "/map/", "/senkyo/", "/shimei/nenpyo/", "/mine/", "/counter/"];
+  const fixed = ["/", "/bills/", "/members/", "/guide/", "/maker/", "/about/", "/privacy/", "/contact/", "/disclaimer/", "/shimei/", "/kaiha/", "/map/", "/senkyo/", "/shimei/nenpyo/", "/mine/", "/counter/", "/keireki/"];
   return [
     ...fixed.map((p) => ({ url: BASE + p })),
     ...GUIDES.map((g) => ({ url: `${BASE}/guide/${g.slug}/`, lastModified: g.updated })),

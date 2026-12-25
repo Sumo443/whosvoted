@@ -111,6 +111,12 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+        <p className="mt-4 text-[13px] text-ink-soft leading-loose">
+          ほかにも：
+          {[["/keireki/", "出身大学と経歴"], ["/shimei/nenpyo/", "首相指名の年表"], ["/kaiha/", "会派と所属議員"], ["/map/", "小選挙区の地図"], ["/senkyo/", "選挙区の得票と票差"]].map(([h, t], i) => (
+            <span key={h}>{i > 0 && "　／　"}<Link href={h} className="link">{t}</Link></span>
+          ))}
+        </p>
       </section>
 
       {/* しくみの図解 */}

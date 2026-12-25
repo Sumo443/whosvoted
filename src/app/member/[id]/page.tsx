@@ -1,3 +1,4 @@
+import { profileOf, eduText, profileUrl, PROFILE_TAGS } from "@/lib/profiles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -176,6 +177,19 @@ export default function MemberPage({ params }: Props) {
             </div>
             <VoteTally yea={member.yea_votes} nay={member.nay_votes} />
           </section>
+          {profileOf(name) && (() => {
+            const pr = profileOf(name)!;
+            return (
+              <section>
+                <p className="kicker mb-1">学歴と経歴</p>
+                <p className="text-[14px] leading-relaxed">{pr.edu.length ? eduText(pr) : "略歴に学歴の記載はありません。"}</p>
+                {pr.tags.length > 0 && (
+                  <p className="mt-2 text-[12px] text-ink-soft">{PROFILE_TAGS.filter(([k]) => pr.tags.includes(k)).map(([, l]) => `${l}出身`).join("・")}</p>
+                )}
+                <p className="mt-2 text-[12px] text-ink-mute">出典：<a href={profileUrl(pr.pid)} className="link" target="_blank" rel="noopener noreferrer">衆議院の略歴</a>（{pr.asof}）　<Link href="/keireki/" className="link">全議員の出身大学と経歴</Link></p>
+              </section>
+            );
+          })()}
           {member.id && districtOfMember(member.id) && (() => {
             const { d, c } = districtOfMember(member.id!)!;
             const rival = c.win ? d.cands[1] : d.cands[0];
