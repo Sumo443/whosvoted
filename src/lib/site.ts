@@ -6,8 +6,8 @@ export const SITE = {
   operatorName: "WHO VOTED 編集部",
   operatorX: "https://x.com/WhoVotedJP",
   operatorXLabel: "@WhoVotedJP",
-  // お問い合わせ用 Google フォームの URL（公開前に作って貼る）
-  contactFormUrl: "",
+  // お問い合わせ用 Google フォーム（whovotedofficial のアカウントで作成。回答者のメールは集めない設定）
+  contactFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSemxg8pvb3ufwRrh4xHSzt8R562Alc8UfF_oDdXieL3Or9SqQ/viewform",
   // サイトを始めた時期
   startedAt: "2026年3月",
   // AdSense の審査が通るまでは広告枠を出さない
