@@ -6,6 +6,7 @@ import VoteTally from "@/components/VoteTally";
 import { getMemberDetailById, getMembers, billKind, formatDate, dissentMap, isCurrentTerm } from "@/lib/data-loader";
 import type { BillKind, VoteRecord } from "@/lib/data-loader";
 import JsonLd, { breadcrumb } from "@/components/JsonLd";
+import { shimeiByMember } from "@/lib/shimei";
 
 // 記録が少ない議員のページは、検索結果には出さない（ページ自体は見られる）
 const MIN_INDEX_VOTES = 3;
@@ -167,6 +168,23 @@ export default function MemberPage({ params }: Props) {
             </div>
             <VoteTally yea={member.yea_votes} nay={member.nay_votes} />
           </section>
+          {shimeiByMember(name).length > 0 && (
+            <section>
+              <p className="kicker mb-1">首相指名選挙で書いた名前</p>
+              <p className="text-[12px] text-ink-mute mb-3 leading-relaxed">内閣総理大臣の指名で、この議員が投票用紙に書いた名前です。</p>
+              <ul className="text-[14px]">
+                {shimeiByMember(name).map((r) => (
+                  <li key={r.id + r.kind} className="border-t border-rule">
+                    <Link href={`/shimei/${r.id}/`} className="flex justify-between gap-3 py-2 hover:underline">
+                      <span className="num text-[12px] text-ink-mute whitespace-nowrap">{r.date.replace(/-/g, "/")}{r.kind === "決選投票" ? " 決選" : ""}</span>
+                      <span className="text-right">{r.wrote}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/shimei/" className="link text-[12px]">首相指名選挙の一覧</Link>
+            </section>
+          )}
           {member.similar_members.length > 0 && (
             <section>
               <p className="kicker mb-1">投票がよく重なる議員</p>

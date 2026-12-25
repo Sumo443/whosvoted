@@ -8,6 +8,7 @@ import Wordmark from "./Wordmark";
 const ITEMS = [
   { href: "/bills/", label: "採決" },
   { href: "/members/", label: "議員" },
+  { href: "/shimei/", label: "首相指名" },
   { href: "/guide/", label: "読み方" },
   { href: "/maker/", label: "推し議員メーカー" },
 ];

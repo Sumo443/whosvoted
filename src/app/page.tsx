@@ -7,6 +7,7 @@ import DecadeChart from "@/components/DecadeChart";
 import { getBills, getMembers, billKind, formatDate } from "@/lib/data-loader";
 import { BILL_NOTES } from "@/content/bill-notes";
 import { GUIDES } from "@/content/guides";
+import { SHIMEI } from "@/lib/shimei";
 import status from "@/content/data-status.json";
 
 export const metadata: Metadata = {
@@ -105,6 +106,27 @@ export default function HomePage() {
             </p>
           </section>
         </div>
+
+        {/* 首相指名 */}
+        <section className="mt-16">
+          <div className="section-head">
+            <h2>首相指名選挙</h2>
+            <Link href="/shimei/" className="text-[13px] hover:underline">2000年以降の{SHIMEI.length}回 →</Link>
+          </div>
+          <p className="mt-3 max-w-text text-[14px] text-ink-soft leading-relaxed">
+            首相を選ぶ投票では、議員は自分の名前と指名したい人の名前を書きます。どの議員が誰の名前を書いたかを、全員分まとめています。
+          </p>
+          <ul className="mt-4 grid sm:grid-cols-2 md:grid-cols-4 gap-x-8">
+            {SHIMEI.slice(0, 4).map((x) => (
+              <li key={x.id} className="border-b border-rule">
+                <Link href={`/shimei/${x.id}/`} className="block py-3 hover:underline">
+                  <span className="block num text-[12px] text-ink-mute">{x.date.replace(/-/g, "/")}{x.rounds.length > 1 ? "　決選投票" : ""}</span>
+                  <span className="font-serif text-[16px]">{x.winner}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* 読み物 */}
         <section className="mt-16">
