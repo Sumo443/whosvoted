@@ -145,8 +145,15 @@ export default function BillDetailPage({ params }: Props) {
                 </p>
               )}
             </div>
-            {note?.draft && (
-              <p className="mt-2 text-[11px] text-seal">［確認用表示］この解説は下書きです。公開前に内容を確認します。</p>
+            {note?.sources && note.sources.length > 0 && (
+              <div className="mt-4 text-[12px] text-ink-mute leading-relaxed">
+                <p>出典：会議録（右の「原文で確かめる」）のほか</p>
+                <ul className="list-disc pl-5">
+                  {note.sources.map((s) => (
+                    <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="link">{s.label}</a></li>
+                  ))}
+                </ul>
+              </div>
             )}
           </section>
 
