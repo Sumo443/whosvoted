@@ -1,4 +1,5 @@
 import { readFileSync } from "fs";
+import { currentFaction } from "./kaiha";
 import path from "path";
 import { CURRENT_TERM_FIRST_SESSION } from "./site";
 import { billKind, outcome, formatDate, eraYear } from "./format";
@@ -71,7 +72,9 @@ export type MemberDetail = {
 
 // ======== Loaders ========
 export function getBills(): BillSummary[] { return readJson("bills.json"); }
-export function getMembers(): Member[] { return readJson("members.json"); }
+export function getMembers(): Member[] {
+  return readJson<Member[]>("members.json").map((m) => ({ ...m, faction: currentFaction(m.member_name, m.faction) }));
+}
 export function getSearchIndex(): SearchItem[] { return readJson("search-index.json"); }
 export function getFactions(): Faction[] { return readJson("factions.json"); }
 export function getMakerQuestions(): MakerQuestion[] { return readJson("maker-questions.json"); }
@@ -83,7 +86,13 @@ export function getBillDetail(id: string): BillDetail | null {
 
 export function getMemberDetailById(id: string): MemberDetail | null {
   const all = readJson<Record<string, MemberDetail>>("members-detail.json");
-  return all[id] || null;
+  const m = all[id];
+  if (!m) return null;
+  return {
+    ...m,
+    faction: currentFaction(m.member_name, m.faction),
+    similar_members: m.similar_members.map((s) => ({ ...s, faction: currentFaction(s.member_name, s.faction) ?? s.faction })),
+  };
 }
 
 export function getMemberIdByName(name: string): string | null {

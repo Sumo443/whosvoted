@@ -7,6 +7,7 @@ import { getMemberDetailById, getMembers, billKind, formatDate, dissentMap, isCu
 import type { BillKind, VoteRecord } from "@/lib/data-loader";
 import JsonLd, { breadcrumb } from "@/components/JsonLd";
 import { shimeiByMember } from "@/lib/shimei";
+import { departedNote, kaihaOf } from "@/lib/kaiha";
 
 // 記録が少ない議員のページは、検索結果には出さない（ページ自体は見られる）
 const MIN_INDEX_VOTES = 3;
@@ -75,12 +76,18 @@ export default function MemberPage({ params }: Props) {
       </nav>
 
       <header className="border-b border-ink pb-6">
-        <p className="kicker">衆議院議員</p>
+        <p className="kicker">{departedNote(name) ? "元衆議院議員" : "衆議院議員"}</p>
         <h1 className="mt-2 text-[30px] md:text-[40px] leading-tight">
           {name}
           {member.reading && <span className="ml-3 align-middle font-sans text-[13px] text-ink-mute tracking-wider">{member.reading}</span>}
         </h1>
-        <p className="mt-3 text-[14px] text-ink-soft">{affiliation}</p>
+        <p className="mt-3 text-[14px] text-ink-soft">
+          {kaihaOf(name) ? <Link href={`/kaiha/${kaihaOf(name)!.id}/`} className="hover:underline">{kaihaOf(name)!.name}</Link> : null}
+          {kaihaOf(name) ? "　" : ""}{affiliation.replace(kaihaOf(name)?.name ?? "\u0000", "").replace(/^　/, "")}
+        </p>
+        {departedNote(name) && (
+          <p className="mt-3 text-[13px] text-ink-soft">{departedNote(name)!.note}（出典：{departedNote(name)!.source}）</p>
+        )}
       </header>
 
       <div className="grid gap-10 md:grid-cols-[1fr_20rem] mt-8">

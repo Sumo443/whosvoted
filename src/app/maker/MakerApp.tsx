@@ -4,13 +4,14 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import questionsData from "@/data/maker-questions.json";
 import membersData from "@/data/members.json";
+import { currentFaction, isCurrentMember } from "@/lib/kaiha";
 import { closeness, rankingScore, MIN_COMMON } from "@/lib/maker-score";
 import type { AnswerValue } from "@/lib/maker-score";
 
 type Q = { bill_name: string; date: string; description?: string; question?: string; yeas: { member_name: string }[]; nays: { member_name: string }[] };
 type M = { member_name: string; faction: string | null; id?: string; constituency: string | null };
 const questions = questionsData as Q[];
-const members = membersData as M[];
+const members = (membersData as M[]).filter((m) => isCurrentMember(m.member_name)).map((m) => ({ ...m, faction: currentFaction(m.member_name, m.faction) }));
 
 const SCALE: { value: AnswerValue; label: string }[] = [
   { value: 2, label: "賛成" },

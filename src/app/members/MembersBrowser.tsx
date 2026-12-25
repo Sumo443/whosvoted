@@ -3,11 +3,11 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import membersData from "@/data/members.json";
-import factionsData from "@/data/factions.json";
+import { KAIHA, KAIHA_AS_OF, currentFaction, isCurrentMember } from "@/lib/kaiha";
 
 type M = { member_name: string; reading: string | null; party: string | null; faction: string | null; constituency: string | null; election_count: number | null; id?: string };
-const members = (membersData as M[]).slice().sort((a, b) => (a.reading || a.member_name).localeCompare(b.reading || b.member_name, "ja"));
-const factions = factionsData as { name: string; count: number }[];
+const members = (membersData as M[]).filter((m) => isCurrentMember(m.member_name)).map((m) => ({ ...m, faction: currentFaction(m.member_name, m.faction) })).sort((a, b) => (a.reading || a.member_name).localeCompare(b.reading || b.member_name, "ja"));
+const factions = KAIHA;
 
 const ROWS = ["あ", "か", "さ", "た", "な", "は", "ま", "や", "ら", "わ"];
 const BOUNDS = ["あ", "か", "さ", "た", "な", "は", "ま", "や", "ら", "わ", "ん"];
@@ -43,7 +43,7 @@ export default function MembersBrowser() {
         <p className="kicker">一覧</p>
         <h1 className="mt-2 text-[28px] md:text-[36px]">議員の一覧</h1>
         <p className="mt-3 max-w-text text-[15px] text-ink-soft leading-relaxed">
-          今の衆議院議員{members.length}人を、読みの五十音順に並べています。会派は衆議院の公表している所属会派です。過去に議員だった人は、採決のページから名前を確認できます。
+          今の衆議院議員{members.length}人を、読みの五十音順に並べています。会派は衆議院が公表している{KAIHA_AS_OF.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1年$2月$3日")}現在の所属会派です（<Link href="/kaiha/" className="link">会派ごとの一覧</Link>）。過去に議員だった人は、採決のページから名前を確認できます。
         </p>
       </header>
 
