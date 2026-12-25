@@ -51,7 +51,6 @@ export default function SenkyoPage() {
   const close = [...ds].sort((a, b) => margin(a).pct - margin(b).pct).slice(0, 15);
   const prefs: string[] = [];
   for (const d of ds) if (!prefs.includes(d.pref)) prefs.push(d.pref);
-  const revived = ds.reduce((s, d) => s + d.cands.filter((c) => !c.win && c.id).length, 0);
   return (
     <article className="mx-auto max-w-page px-4 md:px-6 pt-6 pb-10">
       <JsonLd data={breadcrumb([{ name: "トップ", path: "/" }, { name: "2026年衆院選 小選挙区の結果", path: "/senkyo/" }])} />
@@ -64,7 +63,7 @@ export default function SenkyoPage() {
         <p className="kicker">衆議院議員総選挙　{formatDate(SENKYO.election)}　小選挙区</p>
         <h1 className="mt-3 text-[26px] md:text-[34px] leading-snug">289の小選挙区の得票と票差</h1>
         <p className="mt-4 text-[15px] text-ink-soft leading-relaxed">
-          各選挙区の当選者と次点の得票数、その差を並べました。票差の下の数字は、有効投票のうち何ポイントの差だったかです。次点の候補者のうち{revived}人は、比例代表で当選して今も衆議院議員です（名前にリンクがある人）。
+          各選挙区の当選者と次点の得票数、その差を並べました。票差の下の数字は、有効投票のうち何ポイントの差だったかです。小選挙区で敗れても比例代表で当選した候補者は、名前から議員のページに移れます。
         </p>
       </header>
 
