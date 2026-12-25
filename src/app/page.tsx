@@ -12,7 +12,7 @@ import status from "@/content/data-status.json";
 import KeyVisual from "@/components/illust/KeyVisual";
 import HowItWorks from "@/components/illust/HowItWorks";
 import { MakerArt } from "@/components/illust/Icons";
-import { IconBill, IconMember, IconMap, IconShimei, IconCount } from "@/components/illust/Icons";
+import { IconBill, IconMember, IconMap, IconShimei } from "@/components/illust/Icons";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -126,13 +126,6 @@ export default function HomePage() {
           <Link href="/guide/roll-call/" className="text-[13px] hover:underline">くわしく →</Link>
         </div>
         <div className="mt-4"><HowItWorks /></div>
-        <Link href="/counter/" className="mt-6 flex items-center gap-4 border-y border-ink py-4 group">
-          <IconCount />
-          <span className="text-[14px] leading-relaxed">
-            <span className="font-serif text-[17px] group-hover:underline">最後の記名投票から、もう何日？</span>
-            <span className="block text-ink-soft text-[13px]">今年3月を最後に、衆議院の本会議で記名投票は行われていません。</span>
-          </span>
-        </Link>
       </section>
 
       <div className="mx-auto max-w-page px-4 md:px-6">
