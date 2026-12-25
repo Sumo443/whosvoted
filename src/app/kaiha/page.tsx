@@ -54,6 +54,7 @@ export default function KaihaIndex() {
           </tr>
         </tbody>
       </table>
+      <p className="mt-6 text-[14px]"><Link href="/map/" className="link">小選挙区の地図で見る</Link></p>
       <p className="mt-4 text-[12px] text-ink-mute">
         出典：<a href={KAIHA_SOURCE} target="_blank" rel="noopener noreferrer" className="link">衆議院「会派名及び会派別所属議員数」</a>（{formatDate(KAIHA_AS_OF)}現在）、<a href="https://laws.e-gov.go.jp/law/322AC1000000079" target="_blank" rel="noopener noreferrer" className="link">e-Gov法令検索「国会法」</a>。会派の名前と所属は変わることがあります。
       </p>
