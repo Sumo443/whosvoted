@@ -1,3 +1,4 @@
+import JsonLd from "@/components/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SearchBar from "@/components/SearchBar";
@@ -10,7 +11,6 @@ import status from "@/content/data-status.json";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  openGraph: { url: "https://whosvoted.com/" },
 };
 
 export default function HomePage() {
@@ -29,6 +29,19 @@ export default function HomePage() {
 
   return (
     <div>
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "WebSite", name: "WHO VOTED", url: "https://whosvoted.com/", inLanguage: "ja",
+        publisher: { "@type": "Organization", name: "WHO VOTED 編集部", url: "https://whosvoted.com/about/" },
+      }} />
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "Dataset",
+        name: "衆議院本会議の記名投票の記録",
+        description: "1947年以降の衆議院本会議の記名投票について、白票（賛成）・青票（反対）を投じた議員の氏名を会議録から読み取ってまとめたデータ。",
+        url: "https://whosvoted.com/bills/", inLanguage: "ja", isAccessibleForFree: true,
+        creator: { "@type": "Organization", name: "WHO VOTED 編集部", url: "https://whosvoted.com/about/" },
+        isBasedOn: "https://kokkai.ndl.go.jp/",
+        temporalCoverage: "1947/..",
+      }} />
       {/* 冒頭 */}
       <section className="border-b border-ink">
         <div className="mx-auto max-w-page px-4 md:px-6 pt-10 pb-12 md:pt-16 md:pb-16 grid gap-10 md:grid-cols-[1.25fr_1fr] md:items-end">

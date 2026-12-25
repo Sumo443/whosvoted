@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getBills, getMembers } from "@/lib/data-loader";
+import { getBills, getMembers, getMemberDetailById } from "@/lib/data-loader";
 import { GUIDES } from "@/content/guides";
 
 export const dynamic = "force-static";
@@ -12,6 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...fixed.map((p) => ({ url: BASE + p })),
     ...GUIDES.map((g) => ({ url: `${BASE}/guide/${g.slug}/`, lastModified: g.updated })),
     ...getBills().map((b) => ({ url: `${BASE}/bill/${b.id}/` })),
-    ...getMembers().map((m) => ({ url: `${BASE}/member/${m.id}/` })),
+    ...getMembers().filter((m) => (getMemberDetailById(m.id ?? "")?.votes.length ?? 0) >= 3).map((m) => ({ url: `${BASE}/member/${m.id}/` })),
   ];
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GUIDES } from "@/content/guides";
 import { SITE } from "@/lib/site";
 import { formatDate } from "@/lib/format";
+import JsonLd, { breadcrumb } from "@/components/JsonLd";
 
 // 読み物ページの共通の枠
 export default function ArticleShell({ slug, children, kicker = "記録の読み方" }: { slug: string; children: React.ReactNode; kicker?: string }) {
@@ -10,6 +11,14 @@ export default function ArticleShell({ slug, children, kicker = "記録の読み
   const next = GUIDES[idx + 1];
   return (
     <article className="mx-auto max-w-page px-4 md:px-6 pt-6 pb-10">
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.summary,
+        dateModified: g.updated, inLanguage: "ja",
+        author: { "@type": "Organization", name: SITE.operatorName, url: SITE.url + "/about/" },
+        publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+        mainEntityOfPage: `${SITE.url}/guide/${slug}/`,
+      }} />
+      <JsonLd data={breadcrumb([{ name: "トップ", path: "/" }, { name: "記録の読み方", path: "/guide/" }, { name: g.title, path: `/guide/${slug}/` }])} />
       <nav className="text-[12px] text-ink-mute mb-6" aria-label="現在地">
         <Link href="/" className="hover:underline">トップ</Link>
         <span className="mx-2">/</span>

@@ -15,7 +15,6 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ja_JP",
     siteName: "WHO VOTED",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image" },
 };

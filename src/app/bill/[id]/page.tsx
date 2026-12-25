@@ -11,6 +11,7 @@ import {
 import type { BillMemberEntry } from "@/lib/data-loader";
 import { BILL_NOTES } from "@/content/bill-notes";
 import { CURRENT_TERM_FIRST_SESSION } from "@/lib/site";
+import JsonLd, { breadcrumb } from "@/components/JsonLd";
 
 interface Props { params: { id: string } }
 
@@ -24,9 +25,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const res = outcome(bill.yea_count, bill.nay_count);
   return {
     title: `${bill.bill_name}（${formatDate(bill.date)}）の記名投票`,
-    description: `${formatDate(bill.date)}の衆議院本会議。賛成${bill.yea_count}・反対${bill.nay_count}で${res}。議員一人ひとりの賛否と、採決の背景をまとめています。`,
+    description: BILL_NOTES[params.id]
+      ? `${formatDate(bill.date)}の衆議院本会議。賛成${bill.yea_count}・反対${bill.nay_count}で${res}。${BILL_NOTES[params.id].lead}`
+      : `${formatDate(bill.date)}の衆議院本会議の記名投票。賛成${bill.yea_count}・反対${bill.nay_count}で${res}。白票・青票を投じた議員の名前を、会議録をもとに一人ずつ載せています。`,
     alternates: { canonical: `/bill/${params.id}/` },
-    openGraph: { url: `https://whosvoted.com/bill/${params.id}/` },
   };
 }
 
@@ -88,6 +90,7 @@ export default function BillDetailPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-page px-4 md:px-6 pt-6 pb-10">
+      <JsonLd data={breadcrumb([{ name: "トップ", path: "/" }, { name: "採決の一覧", path: "/bills/" }, { name: bill.bill_name, path: `/bill/${params.id}/` }])} />
       <nav className="text-[12px] text-ink-mute mb-6" aria-label="現在地">
         <Link href="/" className="hover:underline">トップ</Link>
         <span className="mx-2">/</span>

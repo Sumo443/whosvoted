@@ -5,6 +5,10 @@ import ShareButton from "@/components/ShareButton";
 import VoteTally from "@/components/VoteTally";
 import { getMemberDetailById, getMembers, billKind, formatDate, dissentMap, isCurrentTerm } from "@/lib/data-loader";
 import type { BillKind, VoteRecord } from "@/lib/data-loader";
+import JsonLd, { breadcrumb } from "@/components/JsonLd";
+
+// 記録が少ない議員のページは、検索結果には出さない（ページ自体は見られる）
+const MIN_INDEX_VOTES = 3;
 
 interface Props { params: { id: string } }
 
@@ -19,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${m.member_name}の記名投票の記録`,
     description: `${m.member_name}衆議院議員（${m.faction || m.party || ""}${m.constituency ? "・" + m.constituency : ""}）が本会議の記名投票で何に賛成し、何に反対したか。${m.total_votes}件の記録を年ごとにまとめています。`,
     alternates: { canonical: `/member/${params.id}/` },
-    openGraph: { url: `https://whosvoted.com/member/${params.id}/` },
+    robots: m.votes.length < MIN_INDEX_VOTES ? { index: false, follow: true } : undefined,
   };
 }
 
@@ -62,6 +66,7 @@ export default function MemberPage({ params }: Props) {
 
   return (
     <article className="mx-auto max-w-page px-4 md:px-6 pt-6 pb-10">
+      <JsonLd data={breadcrumb([{ name: "トップ", path: "/" }, { name: "議員の一覧", path: "/members/" }, { name: name, path: `/member/${params.id}/` }])} />
       <nav className="text-[12px] text-ink-mute mb-6" aria-label="現在地">
         <Link href="/" className="hover:underline">トップ</Link>
         <span className="mx-2">/</span>
