@@ -11,6 +11,7 @@ import { SHIMEI } from "@/lib/shimei";
 import status from "@/content/data-status.json";
 import KeyVisual from "@/components/illust/KeyVisual";
 import HowItWorks from "@/components/illust/HowItWorks";
+import { MakerArt } from "@/components/illust/Icons";
 import { IconBill, IconMember, IconMap, IconShimei, IconCount } from "@/components/illust/Icons";
 
 export const metadata: Metadata = {
@@ -72,6 +73,23 @@ export default function HomePage() {
             <div className="py-3 pl-3 border-l border-rule"><dt className="text-[11px] text-ink-mute">首相指名選挙</dt><dd className="font-serif text-[22px] md:text-[26px] leading-tight">{SHIMEI.length}<span className="text-[13px] ml-0.5">回分</span></dd></div>
           </dl>
         </div>
+      </section>
+
+      {/* 推し議員メーカー：いちばん目立つ入口 */}
+      <section className="mx-auto max-w-page px-4 md:px-6 mt-10">
+        <Link href="/maker/" className="group block border-2 border-ink bg-sheet shadow-[6px_6px_0_#1A1A1A] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0_#1A1A1A] transition-transform">
+          <div className="grid md:grid-cols-[1fr_auto] gap-6 items-center p-6 md:p-8">
+            <div>
+              <p className="kicker">推し議員メーカー　約3分</p>
+              <p className="mt-2 font-serif text-[24px] md:text-[32px] leading-snug">あなたが議員だったら、どう投票した？</p>
+              <p className="mt-2 text-[14px] text-ink-soft leading-relaxed max-w-text">
+                実際に記名投票が行われた8つの採決に答えると、今の衆議院議員の中から、あなたと同じ票を入れた人を一致率の順に並べます。結果は画像にして共有できます。
+              </p>
+              <span className="btn mt-5 inline-block">やってみる</span>
+            </div>
+            <MakerArt />
+          </div>
+        </Link>
       </section>
 
       {/* できること */}
@@ -193,20 +211,6 @@ export default function HomePage() {
           </ol>
         </section>
 
-        {/* メーカー */}
-        <section className="mt-16 border border-ink bg-sheet p-6 md:p-8 grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-          <div>
-            <p className="kicker">推し議員メーカー</p>
-            <h2 className="text-[20px] md:text-[24px] mt-2">8つの採決に、あなたならどう投票したか。</h2>
-            <p className="mt-2 text-[14px] text-ink-soft leading-relaxed max-w-text">
-              実際に記名投票が行われた採決について答えると、同じ票を入れた議員を、一致した割合の順に並べます。
-            </p>
-          </div>
-          <div className="flex flex-col items-start gap-2">
-            <Link href="/maker/" className="btn">答えてみる</Link>
-            <Link href="/guide/maker-method/" className="text-[12px] text-ink-mute hover:underline">計算のしかた</Link>
-          </div>
-        </section>
       </div>
     </div>
   );

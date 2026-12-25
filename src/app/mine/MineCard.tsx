@@ -17,7 +17,6 @@ export default function MineCard({ cards }: { cards: CardData[] }) {
   const list = cards.filter((c) => c.pref === pref);
   const [no, setNo] = useState(1);
   const card = list.find((c) => c.no === no) ?? list[0];
-  const share = card ? `${card.key.replace(/(\d+)$/, " $1区")}の衆議院議員は${card.name}。記名投票では賛成${card.yea}・反対${card.nay}` : "";
 
   return (
     <div className="mt-8 grid gap-8 md:grid-cols-[16rem_1fr]">
@@ -71,8 +70,6 @@ export default function MineCard({ cards }: { cards: CardData[] }) {
           </figure>
           <div className="mt-5 flex flex-wrap gap-3 text-[14px]">
             <Link href={`/member/${card.id}/`} className="btn">この議員の記録をくわしく見る</Link>
-            <a className="btn-ghost" target="_blank" rel="noopener noreferrer"
-              href={`https://x.com/intent/post?text=${encodeURIComponent(share)}&url=${encodeURIComponent("https://whosvoted.com/mine/")}`}>Xで共有する</a>
           </div>
         </div>
       )}

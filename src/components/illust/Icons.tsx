@@ -53,3 +53,20 @@ export function IconCount() { // カウンター：日めくり
     </svg>
   );
 }
+
+export function MakerArt() { // メーカー：8枚の札と、それに並ぶ議員の札
+  const mine = [1, 1, -1, 1, -1, -1, 1, 1];
+  return (
+    <svg viewBox="0 0 300 150" className="w-full max-w-[300px] h-auto" aria-hidden>
+      {mine.map((v, i) => (
+        <rect key={i} x={10 + i * 36} y={14} width={22} height={60} fill={v > 0 ? "#fff" : NAY} stroke="#1A1A1A" strokeWidth={1.6} />
+      ))}
+      {mine.map((v, i) => {
+        const same = i !== 2 && i !== 6;
+        const w = same ? v : -v;
+        return <rect key={i} x={10 + i * 36} y={84} width={22} height={60} fill={w > 0 ? "#fff" : NAY} stroke="#1A1A1A" strokeWidth={1.6} opacity={same ? 1 : 0.35} />;
+      })}
+      <line x1={4} y1={79} x2={296} y2={79} stroke="#C1272D" strokeWidth={1.4} strokeDasharray="4 3" />
+    </svg>
+  );
+}

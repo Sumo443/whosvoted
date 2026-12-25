@@ -7,6 +7,7 @@ import membersData from "@/data/members.json";
 import { currentFaction, isCurrentMember } from "@/lib/kaiha";
 import { closeness, rankingScore, MIN_COMMON } from "@/lib/maker-score";
 import type { AnswerValue } from "@/lib/maker-score";
+import ShareCard from "./ShareCard";
 
 type Q = { bill_name: string; date: string; description?: string; question?: string; yeas: { member_name: string }[]; nays: { member_name: string }[] };
 type M = { member_name: string; faction: string | null; id?: string; constituency: string | null };
@@ -133,8 +134,6 @@ export default function MakerApp() {
   }
 
   // 結果
-  const top = results[0];
-  const share = top ? `推し議員メーカーで、${top.m.member_name}議員と${top.n}問中で一致率${top.raw}%でした。` : "";
   return (
     <div className="mx-auto max-w-page px-4 md:px-6 pt-10 pb-6">
       <header className="border-b border-ink pb-6">
@@ -192,15 +191,17 @@ export default function MakerApp() {
             </div>
             <div className="flex flex-col items-start gap-3">
               <button onClick={restart} className="btn-ghost">もう一度答える</button>
-              {top && (
-                <a className="text-[13px] link" target="_blank" rel="noopener noreferrer"
-                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(share)}&url=${encodeURIComponent("https://whosvoted.com/maker/")}`}>
-                  結果をXで共有する</a>
-              )}
               <Link href="/guide/maker-method/" className="text-[13px] link">計算のしかた</Link>
             </div>
           </aside>
         </div>
+      )}
+      {results.length > 0 && (
+        <ShareCard
+          rows={results.map((r) => ({ name: r.m.member_name, faction: r.m.faction, raw: r.raw, n: r.n }))}
+          answers={questions.map((q, k) => ({ year: q.date.slice(0, 4), label: null, value: answers[k] }))}
+          total={questions.length}
+        />
       )}
     </div>
   );
