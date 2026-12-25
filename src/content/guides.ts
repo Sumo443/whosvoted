@@ -8,5 +8,6 @@ export const GUIDES: GuideMeta[] = [
   { slug: "dismissal-motions", title: "委員長の解任決議案と大臣の不信任決議案", summary: "予算や重要法案の採決の前に、なぜ野党はこの決議案を出すのか。可決された例はあるのか。", updated: "2026-12-25" },
   { slug: "party-line", title: "「造反」の数え方　会派の多数と違う票", summary: "このサイトが「会派の多数と違う票」をどう数えているか。党議拘束と、数え方の限界。", updated: "2026-12-25" },
   { slug: "maker-method", title: "推し議員診断の計算方法", summary: "あなたの答えと議員の実際の票を、どう比べて「近さ」を出しているのか。式と注意点。", updated: "2026-12-25" },
+  { slug: "seito-method", title: "推し政党診断のしくみと、法案の選び方", summary: "会派の考えを推し量らず、衆議院が公表した賛否だけで判定する。使った12の法案と、結果を読むときの注意。", updated: "2026-12-26" },
   { slug: "data-sources", title: "データの集め方と限界", summary: "国会会議録検索システムから記録を読み取る手順と、まだ直しきれていない不具合の一覧。", updated: "2026-12-25" },
 ];

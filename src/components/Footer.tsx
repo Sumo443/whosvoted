@@ -33,6 +33,7 @@ export default function Footer() {
             <li><Link href="/members/" className="hover:underline">議員の一覧</Link></li>
             <li><Link href="/guide/" className="hover:underline">記録の読み方</Link></li>
             <li><Link href="/oshi-giin/" className="hover:underline">推し議員診断</Link></li>
+            <li><Link href="/oshi-seito/" className="hover:underline">推し政党診断</Link></li>
           </ul>
         </div>
         <div>

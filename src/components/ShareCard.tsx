@@ -3,7 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 
 export type ShareRow = { name: string; faction: string | null; raw: number; n: number };
-type Props = { rows: ShareRow[]; answers: { year: string; label: string | null; value: number | null }[]; total: number };
+export type ShareConfig = {
+  label: string;          // 例：推し議員診断
+  path: string;           // 例：/oshi-giin/
+  titleShown: string;     // 名前を載せるときの見出し
+  titleHidden: string;    // 名前を伏せるときの見出し
+  noun: string;           // 「議員」「会派」
+  file: string;           // 保存するファイル名
+  lead: string;           // 右下の誘い文句の1行目
+  text: (top: ShareRow | undefined, show: boolean) => string; // Xに添える文
+};
+type Props = { rows: ShareRow[]; answers: { year: string; label: string | null; value: number | null }[]; total: number; cfg: ShareConfig };
 
 const W = 1200, H = 675;
 const PAPER = "#F7F5F0", INK = "#1A1A1A", SOFT = "#5A564E", MUTE = "#8A857B", RULE = "#D9D5CC", NAY = "#1F4E8C", SEAL = "#C1272D";
@@ -35,9 +45,9 @@ function draw(c: CanvasRenderingContext2D, p: Props, showNames: boolean, showAns
   c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(28, 28, W - 56, H - 56);
   // 見出し
   c.fillStyle = MUTE; c.textBaseline = "alphabetic"; c.textAlign = "left";
-  fit(c, "推し議員診断　|　衆議院の実際の記名投票で比べました", 72, 96, 900, 22, 500, SANS);
+  fit(c, `${p.cfg.label}　|　衆議院の実際の採決で比べました`, 72, 96, 900, 22, 500, SANS);
   c.fillStyle = INK;
-  fit(c, showNames ? "私に近い衆議院議員" : "私と議員の一致率", 72, 172, 880, 56, 600, SERIF);
+  fit(c, showNames ? p.cfg.titleShown : p.cfg.titleHidden, 72, 172, 880, 56, 600, SERIF);
 
   // 上位3人
   const top = p.rows.slice(0, 3);
@@ -51,7 +61,7 @@ function draw(c: CanvasRenderingContext2D, p: Props, showNames: boolean, showAns
       c.fillStyle = MUTE; fit(c, r.faction ?? "", 124, y + 36, 390, 20, 400, SANS);
     } else {
       c.fillStyle = INK; c.fillRect(124, y - 30, i === 0 ? 220 : 180, i === 0 ? 40 : 32);
-      c.fillStyle = MUTE; c.font = `400 20px ${SANS}`; c.fillText("（議員名は伏せています）", 124, y + 36);
+      c.fillStyle = MUTE; c.font = `400 20px ${SANS}`; c.fillText(`（${p.cfg.noun}名は伏せています）`, 124, y + 36);
     }
     c.textAlign = "right";
     c.fillStyle = INK; c.font = `600 ${i === 0 ? 64 : 48}px ${SERIF}`; c.fillText(`${r.raw}%`, 700, y + 8);
@@ -66,20 +76,20 @@ function draw(c: CanvasRenderingContext2D, p: Props, showNames: boolean, showAns
   c.fillStyle = MUTE;
   fit(c, showAnswers ? "私の答え（白＝賛成・青＝反対）" : "答えた問い", rx, 220, RW, 20, 500, SANS);
   p.answers.forEach((a, k) => {
-    const x = rx + k * 46, ty = 250;
+    const step = Math.min(46, (1172 - 32 - rx) / Math.max(1, p.answers.length)), x = rx + k * step, ty = 250;
     if (showAnswers) {
       const kind = a.value === null || a.value === 0 ? "none" : a.value > 0 ? "yea" : "nay";
-      tablet(c, x, ty, 30, 120, kind, a.value === 1 || a.value === -1);
-    } else tablet(c, x, ty, 30, 120, a.value === null ? "none" : "yea");
+      tablet(c, x, ty, Math.min(30, step - 8), 120, kind, a.value === 1 || a.value === -1);
+    } else tablet(c, x, ty, Math.min(30, step - 8), 120, a.value === null || a.value === 0 ? "none" : "yea");
     c.fillStyle = MUTE; c.font = `400 15px ${SANS}`; c.textAlign = "center";
-    c.fillText(`'${a.year.slice(2)}`, x + 15, ty + 146); c.textAlign = "left";
+    c.fillText(a.label ?? `'${a.year.slice(2)}`, x + Math.min(30, step - 8) / 2, ty + 146); c.textAlign = "left";
   });
   // 誘い文句
   c.fillStyle = INK;
-  fit(c, `${p.total}つの採決、`, rx, 470, RW, 32, 600, SERIF);
+  fit(c, p.cfg.lead, rx, 470, RW, 32, 600, SERIF);
   fit(c, "あなたなら、どう投票する？", rx, 514, RW, 32, 600, SERIF);
   c.fillStyle = INK; c.fillRect(rx, 552, RW, 56);
-  c.fillStyle = "#FFFFFF"; fit(c, "whosvoted.com/oshi-giin", rx + 22, 589, RW - 44, 24, 600, SANS);
+  c.fillStyle = "#FFFFFF"; fit(c, `whosvoted.com${p.cfg.path.replace(/\/$/, "")}`, rx + 22, 589, RW - 44, 24, 600, SANS);
   // 印
   c.save(); c.translate(1080, 120); c.rotate(-0.12);
   c.strokeStyle = SEAL; c.lineWidth = 3; c.strokeRect(-36, -36, 72, 72);
@@ -99,22 +109,20 @@ export default function ShareCard(p: Props) {
   }, [p, showNames, showAnswers]);
 
   const top = p.rows[0];
-  const text = showNames
-    ? `推し議員診断をやってみた。実際の採決で私にいちばん近い衆議院議員は${top.name}議員（一致率${top.raw}%）。あなたは誰に近い？`
-    : `推し議員診断をやってみた。実際の採決で、いちばん近い衆議院議員との一致率は${top.raw}%。あなたは誰に近い？`;
-  const url = "https://whosvoted.com/oshi-giin/";
+  const text = p.cfg.text(top, showNames);
+  const url = `https://whosvoted.com${p.cfg.path}`;
   const intent = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
 
   const blob = () => new Promise<Blob | null>((res) => ref.current?.toBlob(res, "image/png"));
   const save = async () => {
     const b = await blob(); if (!b) return;
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(b); a.download = "oshi-giin.png"; a.click();
+    a.href = URL.createObjectURL(b); a.download = p.cfg.file; a.click();
     setMsg("画像を保存しました。Xに投稿するときに、この画像を添えてください。");
   };
   const shareImage = async () => {
     const b = await blob(); if (!b) return;
-    const file = new File([b], "oshi-giin.png", { type: "image/png" });
+    const file = new File([b], p.cfg.file, { type: "image/png" });
     const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
     if (nav.canShare && nav.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], text: `${text}\n${url}` }); } catch { /* 取り消し */ }
@@ -126,13 +134,13 @@ export default function ShareCard(p: Props) {
       <p className="kicker">結果を画像で共有する</p>
       <h2 className="mt-2 text-[20px] md:text-[24px]">共有する前に、画像の中身を確かめてください</h2>
       <p className="mt-2 text-[13px] text-ink-soft leading-relaxed max-w-text">
-        結果には、あなたの考えが表れます。議員名や自分の答えを載せるかどうかを選べます。画像はこの端末の中で作られ、このサイトには送られません。
+        結果には、あなたの考えが表れます。{p.cfg.noun}名や自分の答えを載せるかどうかを選べます。画像はこの端末の中で作られ、このサイトには送られません。
       </p>
       <div className="mt-5 grid gap-6 md:grid-cols-[1fr_16rem] md:items-start">
         <canvas ref={ref} width={W} height={H} className="w-full h-auto border border-rule" aria-label="共有用の画像の見本" />
         <div className="space-y-4 text-[14px]">
           <fieldset>
-            <legend className="text-[12px] text-ink-mute mb-1">議員名</legend>
+            <legend className="text-[12px] text-ink-mute mb-1">{p.cfg.noun}名</legend>
             <label className="flex gap-2 items-center py-1"><input type="radio" checked={showNames} onChange={() => setShowNames(true)} />載せる</label>
             <label className="flex gap-2 items-center py-1"><input type="radio" checked={!showNames} onChange={() => setShowNames(false)} />伏せる（一致率だけ）</label>
           </fieldset>

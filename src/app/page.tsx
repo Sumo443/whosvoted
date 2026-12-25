@@ -90,6 +90,13 @@ export default function HomePage() {
             <MakerArt />
           </div>
         </Link>
+        <Link href="/oshi-seito/" className="group mt-4 flex flex-wrap items-center justify-between gap-3 border border-ink bg-paper px-6 py-4 hover:bg-sheet">
+          <span>
+            <span className="kicker block">推し政党診断　約3分</span>
+            <span className="font-serif text-[18px] md:text-[20px] group-hover:underline">あの法案、あなたなら賛成？反対？　2026年の12の法案で、近い会派を探す</span>
+          </span>
+          <span className="text-[14px]">やってみる →</span>
+        </Link>
       </section>
 
       {/* できること */}

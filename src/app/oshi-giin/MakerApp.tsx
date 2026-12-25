@@ -7,7 +7,7 @@ import membersData from "@/data/members.json";
 import { currentFaction, isCurrentMember } from "@/lib/kaiha";
 import { closeness, rankingScore, MIN_COMMON } from "@/lib/maker-score";
 import type { AnswerValue } from "@/lib/maker-score";
-import ShareCard from "./ShareCard";
+import ShareCard from "@/components/ShareCard";
 
 type Q = { bill_name: string; date: string; description?: string; question?: string; yeas: { member_name: string }[]; nays: { member_name: string }[] };
 type M = { member_name: string; faction: string | null; id?: string; constituency: string | null };
@@ -201,6 +201,13 @@ export default function MakerApp() {
           rows={results.map((r) => ({ name: r.m.member_name, faction: r.m.faction, raw: r.raw, n: r.n }))}
           answers={questions.map((q, k) => ({ year: q.date.slice(0, 4), label: null, value: answers[k] }))}
           total={questions.length}
+          cfg={{
+            label: "推し議員診断", path: "/oshi-giin/", titleShown: "私に近い衆議院議員", titleHidden: "私と議員の一致率",
+            noun: "議員", file: "oshi-giin.png", lead: `${questions.length}つの採決、`,
+            text: (top, show) => show && top
+              ? `推し議員診断をやってみた。実際の採決で私にいちばん近い衆議院議員は${top.name}議員（一致率${top.raw}%）。あなたは誰に近い？`
+              : `推し議員診断をやってみた。実際の採決で、いちばん近い衆議院議員との一致率は${top?.raw ?? 0}%。あなたは誰に近い？`,
+          }}
         />
       )}
     </div>
