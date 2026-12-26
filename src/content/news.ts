@@ -3,6 +3,7 @@ export type NewsKind = "新機能" | "データ更新" | "訂正" | "お知ら�
 export type News = { date: string; kind: NewsKind; text: string; href?: string };
 
 export const NEWS: News[] = [
+  { date: "2026-12-27", kind: "お知らせ", text: "トップページの絵を新しくしました。" },
   { date: "2026-12-26", kind: "新機能", text: "推し政党診断を公開しました。2026年に衆議院で採決された12の法案に答えると、実際の賛否があなたに近い会派がわかります。", href: "/oshi-seito/" },
   { date: "2026-12-26", kind: "お知らせ", text: "「推し議員メーカー」の名前を「推し議員診断」に変えました。前のページの住所からも移動できます。", href: "/oshi-giin/" },
   { date: "2026-12-26", kind: "新機能", text: "推し議員診断の結果を、1枚の画像にして共有できるようにしました。議員名を伏せることもできます。", href: "/oshi-giin/" },
