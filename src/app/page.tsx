@@ -198,18 +198,6 @@ export default function HomePage() {
           </ul>
         </section>
 
-        {/* お知らせ */}
-        <section className="mt-16">
-          <div className="section-head">
-            <h2>お知らせ</h2>
-            <Link href="/news/" className="text-[13px] hover:underline">すべて →</Link>
-          </div>
-          <p className="mt-3 text-[12px] text-ink-mute leading-relaxed">
-            記名投票の記録は{formatDate(bills[0].date)}の採決まで（{formatDate(status.checked_through)}に会議録を確認）。
-          </p>
-          <div className="mt-2"><NewsList items={NEWS.slice(0, 3)} /></div>
-        </section>
-
         {/* 読み物 */}
         <section className="mt-16">
           <div className="section-head">
@@ -229,6 +217,18 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        {/* お知らせ */}
+        <section className="mt-16">
+          <div className="section-head">
+            <h2>お知らせ</h2>
+            <Link href="/news/" className="text-[13px] hover:underline">すべて →</Link>
+          </div>
+          <p className="mt-3 text-[12px] text-ink-mute leading-relaxed">
+            記名投票の記録は{formatDate(bills[0].date)}の採決まで（{formatDate(status.checked_through)}に会議録を確認）。
+          </p>
+          <div className="mt-2"><NewsList items={NEWS.slice(0, 3)} /></div>
         </section>
 
       </div>
