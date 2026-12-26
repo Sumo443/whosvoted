@@ -5,13 +5,13 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー",
-  description: "WHO VOTEDでの広告配信（Google AdSense）、Cookie、アクセス情報、お問い合わせで受け取る情報の扱いについて。",
+  description: "WHO VOTEDでの広告配信（Google AdSense）、アクセス解析（Google アナリティクス）、Cookie、アクセス情報、お問い合わせで受け取る情報の扱いについて。",
   alternates: { canonical: "/privacy/" },
 };
 
 export default function PrivacyPage() {
   return (
-    <PageShell kicker="このサイトについて" title="プライバシーポリシー" updated="2026年12月25日">
+    <PageShell kicker="このサイトについて" title="プライバシーポリシー" updated="2026年12月27日">
       <p>
         WHO VOTED（以下「当サイト」）は、利用する方の情報を次のとおり取り扱います。当サイトには会員登録の仕組みはなく、閲覧のために名前やメールアドレスを入力していただくことはありません。
       </p>
@@ -31,6 +31,17 @@ export default function PrivacyPage() {
       <h2>アクセス情報について</h2>
       <p>
         当サイトはサーバーとして Cloudflare Pages を利用しています。サイトを安全に運営するため、Cloudflare がアクセスした日時、IPアドレス、ブラウザの種類などの記録を一時的に保存することがあります。当サイトがこれらの情報から個人を特定することはありません。
+      </p>
+
+      <h2>アクセス解析ツールについて</h2>
+      <p>
+        当サイトは、どのページがどれくらい読まれているかを知り、サイトを良くするために、Google が提供するアクセス解析ツール「Google アナリティクス」と、Cloudflare が提供する「Cloudflare Web Analytics」を利用しています。
+      </p>
+      <p>
+        Google アナリティクスは Cookie を使って、閲覧したページ、滞在時間、おおまかな地域、使っている端末やブラウザの種類などの情報を集めます。この情報は個人を特定できる形では集められていません。集め方や扱いについては、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご覧ください。ブラウザの設定で Cookie を無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer">Google アナリティクス オプトアウト アドオン</a>を使うと、情報の送信を止められます。
+      </p>
+      <p>
+        Cloudflare Web Analytics は Cookie を使わずに、ページの表示回数などを数えます。
       </p>
 
       <h2>お問い合わせで受け取る情報</h2>

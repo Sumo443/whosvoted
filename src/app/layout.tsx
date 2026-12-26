@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { GA_ID } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -27,6 +28,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="theme-color" content="#F7F5F0" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <meta name="google-site-verification" content="9TJo8tXl2_FZQyJw7c8hXuScs7RD-EjNdj_VdMXc338" />
+        {/* アクセス解析（Google アナリティクス）。?notrack=1 で開いた端末は以後数えない（運営者の閲覧を除くため）。 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var id="${GA_ID}";try{var q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem("wv_notrack","1");if(/[?&]notrack=0/.test(q))localStorage.removeItem("wv_notrack");if(localStorage.getItem("wv_notrack")==="1")window["ga-disable-"+id]=true;}catch(e){}window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config",id);})();`,
+          }}
+        />
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5129078857293408" crossOrigin="anonymous"></script>
       </head>
       <body className="min-h-screen flex flex-col">

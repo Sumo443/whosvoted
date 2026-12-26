@@ -16,4 +16,7 @@ export const SITE = {
 
 // 現在の衆議院議員の任期で最初の国会（特別会）の回次。
 // これより前の採決は、議員の「今の会派」でまとめると誤解を招くので会派別の集計をしない。
+// Google アナリティクスの測定ID（merumaga.hikaru5 のアカウント、プロパティ「WHO VOTED」）
+export const GA_ID = "G-V51ZM42F0C";
+
 export const CURRENT_TERM_FIRST_SESSION = 220;
